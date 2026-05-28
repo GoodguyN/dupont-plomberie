@@ -1,0 +1,87 @@
+# Artisan Website Template
+## Guide de démarrage rapide
+
+---
+
+### Structure du projet
+
+```
+artisan-website/
+│
+├── index.html              ← Page principale (single-page)
+│
+├── pages/
+│   ├── services.html       ← Page services dédiée
+│   ├── avis.html           ← Page avis clients
+│   └── contact.html        ← Page contact + formulaire
+│
+├── css/
+│   └── style.css           ← Design system complet
+│
+├── js/
+│   ├── config.js           ★ SEUL FICHIER À MODIFIER PAR CLIENT
+│   └── main.js             ← Injection automatique (ne pas toucher)
+│
+└── images/
+    └── README.txt          ← Instructions pour les photos
+```
+
+---
+
+### Déployer pour un nouveau client — 10 minutes
+
+**1. Copier le dossier**
+```
+Dupliquer le dossier entier et le renommer :
+artisan-website/ → martin-electricite/
+```
+
+**2. Ouvrir js/config.js et modifier le bloc `const C = { ... }`**
+
+Champs obligatoires :
+- `nom`           → Nom de l'entreprise
+- `metier`        → "Plombier", "Électricien", "Peintre"...
+- `ville`         → Ville principale
+- `tel` / `telHref` → Numéro de téléphone
+- `services`      → Liste des prestations (3 à 6)
+- `couleur`       → Couleur principale (hex)
+- `couleurVive`   → Couleur accent/CTA (hex)
+
+**3. Remplacer les photos**
+Déposer les photos dans `/images/` et mettre à jour les `src` dans index.html.
+
+**4. Mettre en ligne**
+- GitHub Pages (gratuit) : pousser le dossier sur un repo public
+- OVH / o2switch / Infomaniak : uploader par FTP
+- Netlify (gratuit) : glisser-déposer le dossier sur netlify.com
+
+Aucun serveur ni base de données nécessaire — site 100% statique.
+
+---
+
+### Couleurs recommandées par métier
+
+| Métier         | couleur   | couleurVive |
+|----------------|-----------|-------------|
+| Plombier       | #1B3A4B   | #C85A1E     |
+| Électricien    | #1C2D4A   | #D4A017     |
+| Peintre        | #2A3D2E   | #5C8A3C     |
+| Carreleur      | #3A2E24   | #C07040     |
+| Couvreur       | #2A2A2A   | #B85C38     |
+| Serrurier      | #1E2C38   | #6A8FA8     |
+| Menuisier      | #2C1F10   | #8B6320     |
+| Maçon          | #30281E   | #C09040     |
+| Jardinier      | #1E3020   | #4A8C3C     |
+| Diagnostiqueur | #1A3040   | #2E8B57     |
+
+---
+
+### Personnalisation avancée
+
+- **Logo** : Remplacer `.logo-mark` dans le header par `<img src="images/logo.png">`
+- **Font** : Modifier `--f-serif` et `--f-sans` dans `:root` de style.css
+- **Nouvelle section** : Copier un bloc existant dans index.html
+- **Formulaire fonctionnel** : Connecter à Formspree.io (gratuit, 50 soumissions/mois)
+  ```html
+  <form action="https://formspree.io/f/VOTRE_ID" method="POST">
+  ```
